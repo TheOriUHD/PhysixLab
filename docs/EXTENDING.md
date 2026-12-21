@@ -287,7 +287,7 @@ registerTool({
   label: 'Ball dropper',
   title: 'Drop a ball where you click',
   icon: 'sphere',
-  shortcut: 'D',
+  shortcut: 'I',
   activate: (app) => app.setTool('dropper'),
   isActive: (app) => app.prefs.value.tool === 'dropper',
   // Called for a primary-button press in the viewport while this tool is the active mode.

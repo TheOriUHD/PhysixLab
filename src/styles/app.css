@@ -390,8 +390,9 @@ input[type="text"].plain:focus { border-color: var(--accent-line); }
 /* ------------------------------------------------------------------ registry-generated UI (FB-9) */
 .tab-toolbar { flex: 1; display: flex; align-items: center; gap: 4px; min-width: 0; padding-left: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.panel.left .tabs { gap: 0; }
-.panel.left .tabs .tab { padding-left: 7px; padding-right: 7px; }
+.panel.left .tabs { gap: 0; padding-left: 4px; padding-right: 4px; overflow-x: auto; scrollbar-width: none; }
+/* Five tabs must fit the 268 px panel (the last one, Scenes, used to be cut off); they shrink before they scroll. */
+.panel.left .tabs .tab { padding-left: 4px; padding-right: 4px; flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; font-size: 12px; }
 .tab:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
 
 /* command palette */

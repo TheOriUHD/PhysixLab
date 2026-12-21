@@ -73,6 +73,23 @@ async function startPage(query = '&scene=pit') {
     window.__downloadHook = true;
     window.physixlab.store.setSelection([]);
   });
+  // The camera eases into the scene's starting view after load; capture only once it has come to rest.
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const cam = window.physixlab.viewport.camera;
+        let last = cam.position.toArray().join();
+        let still = 0;
+        const tick = () => {
+          const now = cam.position.toArray().join();
+          still = now === last ? still + 1 : 0;
+          last = now;
+          if (still >= 20) resolve(undefined);
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
   return page;
 }
 

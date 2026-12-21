@@ -65,7 +65,8 @@
 .workspace > .stage-col { grid-column: 2; grid-row: 1; }
 .workspace > .panel.right { grid-column: 3; grid-row: 1; }
 
-/* The narrow left strip keeps its four text tabs: the group buttons appear over its right end on hover / focus. */
+/* The narrow left strip is full of text tabs (five), so the group buttons must not cover the last one: they stay out of the
+   mouse's way and appear over the strip's right end only while they have keyboard focus. */
 .panel.left > .dock-groups > .dock-group > .dock-ghead { position: relative; }
-.panel.left > .dock-groups > .dock-group > .dock-ghead .dock-gbtns { position: absolute; right: 4px; top: 4px; opacity: 0; padding: 0 0 0 10px; background: linear-gradient(90deg, transparent, var(--panel) 10px); }
-.panel.left > .dock-groups > .dock-group > .dock-ghead:hover .dock-gbtns, .panel.left .dock-gbtns:focus-within { opacity: 1; }
+.panel.left > .dock-groups > .dock-group > .dock-ghead .dock-gbtns { position: absolute; right: 4px; top: 4px; opacity: 0; pointer-events: none; padding: 0 0 0 10px; background: linear-gradient(90deg, transparent, var(--panel) 10px); }
+.panel.left .dock-gbtns:focus-within { opacity: 1; pointer-events: auto; }

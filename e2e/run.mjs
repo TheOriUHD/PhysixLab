@@ -25,7 +25,12 @@ const testsDir = join(root, 'e2e', 'tests');
 async function discover() {
   const files = readdirSync(testsDir)
     .filter((f) => f.endsWith('.mjs'))
-    .filter((f) => !process.env.E2E_FILES || f === 'core.mjs' || process.env.E2E_FILES.split(',').includes(f.replace(/\.mjs$/, '')))
+    .filter(
+      (f) =>
+        !process.env.E2E_FILES ||
+        f === 'core.mjs' ||
+        process.env.E2E_FILES.split(',').includes(f.replace(/\.mjs$/, '')),
+    )
     .sort((a, b) => (a === 'core.mjs' ? -1 : b === 'core.mjs' ? 1 : a.localeCompare(b)));
   const all = [];
   const seen = new Map();
@@ -76,7 +81,9 @@ async function runTest({ name, fn }) {
     console.log(`  ✓ ${name} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
   } catch (e) {
     results.push({ name, ok: false, err: e });
-    console.log(`  ✗ ${name}\n      ${String(e?.message ?? e).split('\n')[0]}`);
+    console.log(
+      `  ✗ ${name}\n      ${process.env.E2E_VERBOSE ? String(e?.message ?? e) : String(e?.message ?? e).split('\n')[0]}`,
+    );
     try {
       const pgs = currentBrowser()
         .contexts()

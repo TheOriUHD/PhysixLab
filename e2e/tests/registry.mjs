@@ -421,6 +421,9 @@ test('menus, toolbox and the shortcut help are generated from the registries —
     return {
       toolbox: f('toolbox'),
       viewbar: f('viewbar'),
+      // The bars draw one separator wherever the tools' `group` changes from one tool to the next.
+      toolboxSeps: listTools('toolbox').filter((t, i, a) => i > 0 && t.group !== a[i - 1].group).length,
+      viewbarSeps: listTools('viewbar').filter((t, i, a) => i > 0 && t.group !== a[i - 1].group).length,
       hasCommands: listTools('toolbox').every((t) => !!getCommand(t.command ?? t.commandId ?? `tool.${t.id}`)),
     };
   });
@@ -435,7 +438,10 @@ test('menus, toolbox and the shortcut help are generated from the registries —
     dom.toolbox.join() === reg.toolbox.join() && dom.viewbar.join() === reg.viewbar.join(),
     `bars follow the registry: ${dom.toolbox}`,
   );
-  assert(dom.seps === 3 && dom.vseps === 2, `separators between groups (${dom.seps}, ${dom.vseps})`);
+  assert(
+    dom.seps === reg.toolboxSeps && dom.vseps === reg.viewbarSeps,
+    `separators between groups (${dom.seps}/${reg.toolboxSeps}, ${dom.vseps}/${reg.viewbarSeps})`,
+  );
   assert(
     dom.titles.select === 'Select (Q)' &&
       dom.titles.joint === 'Connect with a joint — click two bodies (J)' &&
@@ -842,12 +848,17 @@ test('extension examples from docs/EXTENDING.md run in the real app: command, to
   });
   assert((await page.locator('.toolbox [data-tool="dropper"]').count()) === 1, 'the toolbox shows the new tool');
   const dropperTitle = await page.locator('.toolbox [data-tool="dropper"]').getAttribute('title');
-  assert(dropperTitle === 'Drop a ball where you click (D)', `with its tooltip and shortcut (${dropperTitle})`);
-  await page.keyboard.press('d');
-  assert((await prefs(page)).tool === 'dropper', 'D arms it');
+  assert(dropperTitle === 'Drop a ball where you click (I)', `with its tooltip and shortcut (${dropperTitle})`);
+  await page.keyboard.press('i');
+  assert((await prefs(page)).tool === 'dropper', 'I arms it');
   assert(/Click the ground to drop a ball/.test(await page.locator('.hint-bar').textContent()), 'its hint is shown');
   const n0 = await page.evaluate(() => window.physixlab.store.bodies().length);
-  await page.mouse.click(300, 600);
+  // A point in the lower part of the viewport (the bottom dock and the side panels take space from the window).
+  const vp = await page.evaluate(() => {
+    const r = window.physixlab.viewport.dom.getBoundingClientRect();
+    return { x: r.x + r.width * 0.3, y: r.y + r.height * 0.8 };
+  });
+  await page.mouse.click(vp.x, vp.y);
   const spheres = await page.evaluate(() =>
     window.physixlab.store
       .bodies()

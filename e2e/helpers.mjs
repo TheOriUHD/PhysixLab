@@ -47,6 +47,7 @@ export function chromePath() {
   return [
     process.env.CHROME_PATH,
     '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+    '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
     '/usr/bin/chromium',
     '/usr/bin/google-chrome',
   ]
@@ -107,6 +108,13 @@ export async function newPage(query = '', viewport = { width: 1600, height: 900 
   await page.goto(`${env.url}/?nowelcome${query}`);
   await page.waitForFunction(() => !!window.physixlab && window.physixlab.viewport, null, { timeout: 30000 });
   await page.waitForTimeout(400);
+  // The first-run card ("New here? Simple mode") sits over the view bar; a user would dismiss it, so the tests do too.
+  const keep = page.getByRole('button', { name: 'Keep everything' });
+  if (await keep.count())
+    await keep
+      .first()
+      .click({ timeout: 2000 })
+      .catch(() => undefined);
   page.errors = errors;
   return page;
 }
