@@ -273,7 +273,7 @@ describe('example: a new tool', () => {
     expect(listTools('toolbox').map((t) => t.id)).toContain('dropper');
     expect(hasIcon(tool.icon)).toBe(true);
     expect(getCommand('tool.dropper')?.shortcut).toBe('I');
-    expect(keymap.find({ key: 'd', code: 'KeyD', ctrlKey: false, metaKey: false, shiftKey: false })?.id).toBe(
+    expect(keymap.find({ key: 'i', code: 'KeyI', ctrlKey: false, metaKey: false, shiftKey: false })?.id).toBe(
       'tool.dropper',
     );
 
