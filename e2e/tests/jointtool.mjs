@@ -24,7 +24,9 @@ const setup = async (page) =>
   page.evaluate(() => {
     const a = window.physixlab;
     a.newScene();
-    const ids = [-3, 0, 3].map((x, i) => a.editor.addShape('box', [x, 0.5, 0], { name: `Crate ${i + 1}`, bodyType: 'static' }).id);
+    const ids = [-3, 0, 3].map(
+      (x, i) => a.editor.addShape('box', [x, 0.5, 0], { name: `Crate ${i + 1}`, bodyType: 'static' }).id,
+    );
     a.viewport.setView({ position: [0, 7, 7], target: [0, 0.5, 0] });
     a.store.setSelection([]);
     a.prefs.set({ jointType: 'hinge', jointAxis: 'auto', jointLimit: 'off', jointSnap: false, jointChain: false });
@@ -123,10 +125,16 @@ test('joint tool: chain mode joins three bodies in sequence and undoes as one st
   await page.keyboard.press('Enter');
   const js = await joints(page);
   assert(js.length === 2, `two joints in the chain (${js.length})`);
-  assert(js[0].bodyA === ids[0] && js[0].bodyB === ids[1] && js[1].bodyA === ids[1] && js[1].bodyB === ids[2], 'joints follow the click order');
+  assert(
+    js[0].bodyA === ids[0] && js[0].bodyB === ids[1] && js[1].bodyA === ids[1] && js[1].bodyB === ids[2],
+    'joints follow the click order',
+  );
   const depth = await page.evaluate(() => window.physixlab.store.undoDepth);
   assert(depth === undoBefore + 1, `the chain is one undo step (${undoBefore} -> ${depth})`);
-  assert((await page.evaluate(() => window.physixlab.prefs.value.tool)) === 'select', 'Enter ends the chain and returns to select');
+  assert(
+    (await page.evaluate(() => window.physixlab.prefs.value.tool)) === 'select',
+    'Enter ends the chain and returns to select',
+  );
   await page.evaluate(() => window.physixlab.store.undo());
   assert((await joints(page)).length === 0, 'one undo removes the whole chain');
   await page.close();
@@ -135,12 +143,15 @@ test('joint tool: chain mode joins three bodies in sequence and undoes as one st
 test('joint handles: dragging the anchor handle and the axis handle edits the joint, one undo step each', async () => {
   const page = await newPage();
   const ids = await setup(page);
-  const id = await page.evaluate(([a, b]) => {
-    const w = window.physixlab;
-    const j = w.editor.addJoint('hinge', { body: a, point: [-3, 1, 0] }, { body: b, point: [0, 1, 0] }, [0, 1, 0]);
-    w.store.setSelection([j.id]);
-    return j.id;
-  }, [ids[0], ids[1]]);
+  const id = await page.evaluate(
+    ([a, b]) => {
+      const w = window.physixlab;
+      const j = w.editor.addJoint('hinge', { body: a, point: [-3, 1, 0] }, { body: b, point: [0, 1, 0] }, [0, 1, 0]);
+      w.store.setSelection([j.id]);
+      return j.id;
+    },
+    [ids[0], ids[1]],
+  );
   await page.waitForTimeout(150);
   await shot(page, 'jointhandles-selected');
   // --- anchor: drag the handle at the anchor (world -3, 1, 0) to the top face of crate 1, off-centre
@@ -149,7 +160,10 @@ test('joint handles: dragging the anchor handle and the axis handle edits the jo
   const depth0 = await page.evaluate(() => window.physixlab.store.undoDepth);
   await page.mouse.move(a0.x, a0.y);
   await page.waitForTimeout(80);
-  assert(await page.evaluate(() => window.physixlab.viewport.dom.classList.contains('joint-handle-hover')), 'handle shows the grab cursor on hover');
+  assert(
+    await page.evaluate(() => window.physixlab.viewport.dom.classList.contains('joint-handle-hover')),
+    'handle shows the grab cursor on hover',
+  );
   await page.mouse.down();
   await page.mouse.move((a0.x + dest.x) / 2, (a0.y + dest.y) / 2, { steps: 3 });
   await page.mouse.move(dest.x, dest.y, { steps: 3 });
@@ -159,7 +173,10 @@ test('joint handles: dragging the anchor handle and the axis handle edits the jo
   near(j.anchorA[2], 0.3, 0.08, 'anchor A z followed the handle');
   near(j.anchorA[1], 0.5, 0.02, 'anchor A stays on the surface');
   assert((await page.evaluate(() => window.physixlab.store.undoDepth)) === depth0 + 1, 'anchor drag is one undo step');
-  assert(await page.evaluate((id) => window.physixlab.store.selection[0] === id, id), 'selection unchanged by the handle drag');
+  assert(
+    await page.evaluate((id) => window.physixlab.store.selection[0] === id, id),
+    'selection unchanged by the handle drag',
+  );
   await shot(page, 'jointhandles-anchor-moved');
   // --- axis: the tip handle is 96 px from the anchor along the axis; drag it toward world +X
   const geo = await page.evaluate(() => {
@@ -168,7 +185,8 @@ test('joint handles: dragging the anchor handle and the axis handle edits the jo
     const a = w.store.joint(w.store.selection[0]);
     const body = w.sim.poseOf(a.bodyA);
     const anchor = new cam.position.constructor(...a.anchorA).add(new cam.position.constructor(...body.position));
-    const mpp = (2 * cam.position.distanceTo(anchor) * Math.tan((cam.fov * Math.PI) / 360)) / w.viewport.dom.clientHeight;
+    const mpp =
+      (2 * cam.position.distanceTo(anchor) * Math.tan((cam.fov * Math.PI) / 360)) / w.viewport.dom.clientHeight;
     return { anchor: anchor.toArray(), len: 96 * mpp };
   });
   const tip = await screenPoint(page, [geo.anchor[0], geo.anchor[1] + geo.len, geo.anchor[2]]);

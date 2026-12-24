@@ -4,10 +4,7 @@ import { assert, newPage, shot } from '../helpers.mjs';
 export const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 const run = (page, id) =>
-  page.evaluate(
-    async (id) => (await import('/src/app/registry/index.ts')).runCommand(id, window.physixlab, 'api'),
-    id,
-  );
+  page.evaluate(async (id) => (await import('/src/app/registry/index.ts')).runCommand(id, window.physixlab, 'api'), id);
 
 test('quickbar: the quick-properties bar edits the selected body (undoable) and follows the selection', async () => {
   const page = await newPage('&scene=car');

@@ -244,8 +244,7 @@ test('nav: Settings › Navigation shows the detected device, applies presets, s
   await page.click('.nav-presets [data-preset="trackpad-map"]');
   await page.waitForFunction(
     () =>
-      window.physixlab.input.settings.nav.device === 'trackpad' &&
-      window.physixlab.input.settings.nav.swipe === 'pan',
+      window.physixlab.input.settings.nav.device === 'trackpad' && window.physixlab.input.settings.nav.swipe === 'pan',
   );
   sheet = await page.locator('.nav-sheet').innerText();
   assert(/Two-finger swipe/.test(sheet) && /Pinch/.test(sheet), `the trackpad cheat sheet: ${sheet}`);

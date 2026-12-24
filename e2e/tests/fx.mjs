@@ -9,8 +9,7 @@ import { assert, newPage, screenOf, shot, simTime } from '../helpers.mjs';
 export const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
-const stats = (page) =>
-  page.evaluate(() => ({ ...window.physixlab.fxDirector.stats, time: window.physixlab.fx.time }));
+const stats = (page) => page.evaluate(() => ({ ...window.physixlab.fxDirector.stats, time: window.physixlab.fx.time }));
 const noErrors = (page) => assert(page.errors.length === 0, `no console errors: ${page.errors.join(' | ')}`);
 const play = (page) => page.evaluate(() => window.physixlab.sim.play());
 const pause = (page) => page.evaluate(() => window.physixlab.sim.pause());
@@ -380,9 +379,7 @@ test('fx: previews, the clear button and the palette commands act on the real sy
   await page.keyboard.type('Effects quality: Low');
   await page.keyboard.press('Enter');
   assert(
-    await page.evaluate(
-      () => window.physixlab.fx.settings.quality === 'low' && window.physixlab.fx.tier.id === 'low',
-    ),
+    await page.evaluate(() => window.physixlab.fx.settings.quality === 'low' && window.physixlab.fx.tier.id === 'low'),
     'quality low from the palette',
   );
   await page.keyboard.press('Control+k');

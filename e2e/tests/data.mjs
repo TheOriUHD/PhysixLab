@@ -32,10 +32,7 @@ test('DT-20 compact share link: opens the same scene, is shorter than v1, damage
 });
 
 const run = (page, id) =>
-  page.evaluate(
-    async (id) => (await import('/src/app/registry/index.ts')).runCommand(id, window.physixlab, 'api'),
-    id,
-  );
+  page.evaluate(async (id) => (await import('/src/app/registry/index.ts')).runCommand(id, window.physixlab, 'api'), id);
 
 test('DT-11 restore points: manual point, automatic "before" point when a scene is replaced, restore through the dialog', async () => {
   const page = await newPage('&scene=newtons-cradle');

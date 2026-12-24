@@ -163,9 +163,7 @@ test('components: a sine mover drives a kinematic platform exactly and carries a
     await page.locator('.panel.right .comp[data-type="sineMover"] .comp-warn').isHidden(),
     'no warning on a kinematic body',
   );
-  const ids = await page.evaluate(() =>
-    Object.fromEntries(window.physixlab.store.bodies().map((b) => [b.name, b.id])),
-  );
+  const ids = await page.evaluate(() => Object.fromEntries(window.physixlab.store.bodies().map((b) => [b.name, b.id])));
   await page.keyboard.press('Space');
   // sample the platform against x(t) = A·sin(2π f t − 90°) over a couple of seconds (rendering interpolates between steps)
   let worst = 0;

@@ -121,10 +121,7 @@ test('inspector sections: every new type shows its own section and edits through
     'gear ratio set',
   );
   await page.evaluate(() => window.physixlab.store.undo());
-  assert(
-    (await page.evaluate((id) => window.physixlab.store.joint(id).params.ratio, ids.gear)) === 1,
-    'undo restores',
-  );
+  assert((await page.evaluate((id) => window.physixlab.store.joint(id).params.ratio, ids.gear)) === 1, 'undo restores');
   assert(page.errors.length === 0, `no console errors: ${page.errors.join('; ')}`);
 });
 

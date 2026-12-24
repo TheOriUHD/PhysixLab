@@ -223,9 +223,7 @@ await plugin.registerPanel({ id: 'p', label: 'Xss', render: () => ({ type: 'colu
     (await import('/src/plugins/manager.ts')).pluginHost(window.physixlab).disable('xss'),
   );
   assert(!(await hasCommand(page, 'plugin.xss.noop')), 'disable removes the command');
-  await page.evaluate(async () =>
-    (await import('/src/plugins/manager.ts')).pluginHost(window.physixlab).remove('xss'),
-  );
+  await page.evaluate(async () => (await import('/src/plugins/manager.ts')).pluginHost(window.physixlab).remove('xss'));
   const n = await page.evaluate(
     async () => (await import('/src/plugins/manager.ts')).pluginHost(window.physixlab).list().length,
   );

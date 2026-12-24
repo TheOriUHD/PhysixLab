@@ -45,10 +45,7 @@ export async function pasteSceneFromClipboard(app: App): Promise<void> {
   try {
     text = await navigator.clipboard.readText();
   } catch {
-    app.toast(
-      'The browser did not let PhysixLab read the clipboard. Click the page and press Ctrl+V instead.',
-      'warn',
-    );
+    app.toast('The browser did not let PhysixLab read the clipboard. Click the page and press Ctrl+V instead.', 'warn');
     return;
   }
   if (!(await offerPastedScene(app, text))) app.toast('The clipboard does not hold a PhysixLab scene.', 'warn');

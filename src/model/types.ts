@@ -67,17 +67,7 @@ export interface MaterialSpec {
 }
 
 export type ProceduralPattern =
-  | 'checker'
-  | 'stripes'
-  | 'hazard'
-  | 'wood'
-  | 'brick'
-  | 'concrete'
-  | 'marble'
-  | 'noise'
-  | 'grid'
-  | 'dots'
-  | 'carbon';
+  'checker' | 'stripes' | 'hazard' | 'wood' | 'brick' | 'concrete' | 'marble' | 'noise' | 'grid' | 'dots' | 'carbon';
 
 /** Albedo texture of a material: a procedural pattern or a user image, with UV controls and optional extra maps. */
 export interface TextureSpec {

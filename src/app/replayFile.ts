@@ -272,7 +272,8 @@ export function parseReplay(text: string): ReplayFile {
   } catch {
     throw new ReplayFormatError('This is not a PhysixLab replay file.');
   }
-  if (!isObj(raw) || !isFormat(raw.format, REPLAY_FORMAT)) throw new ReplayFormatError('This is not a PhysixLab replay file.');
+  if (!isObj(raw) || !isFormat(raw.format, REPLAY_FORMAT))
+    throw new ReplayFormatError('This is not a PhysixLab replay file.');
   if (typeof raw.version !== 'number' || raw.version > REPLAY_VERSION)
     throw new ReplayFormatError('This replay was saved by a newer version of PhysixLab.');
   if (!isObj(raw.replay)) throw new ReplayFormatError('The replay has no recording.');

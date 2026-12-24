@@ -140,10 +140,7 @@ test('scene files: a v1 file upgrades on import and a damaged one is repaired wi
   await page.waitForSelector('.toast.error');
   const err = await page.locator('.toast.error').first().textContent();
   assert(/newer version of PhysixLab/.test(err ?? ''), `newer format rejected clearly: ${err}`);
-  assert(
-    (await page.evaluate(() => window.physixlab.store.name)) === 'From the future',
-    'the open scene is untouched',
-  );
+  assert((await page.evaluate(() => window.physixlab.store.name)) === 'From the future', 'the open scene is untouched');
   await shot(page, 'fb-import-warnings');
 });
 

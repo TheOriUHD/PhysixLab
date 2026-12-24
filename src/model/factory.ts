@@ -39,7 +39,15 @@ export function uid(prefix: string): string {
 export const DEFAULT_GRAVITY: Vec3 = [0, -9.81, 0];
 
 export function defaultGround(): GroundSettings {
-  return { enabled: true, friction: 0.8, restitution: 0.1, halfSize: 60, color: '#2b3038', type: 'grid', horizonBlend: 0.5 };
+  return {
+    enabled: true,
+    friction: 0.8,
+    restitution: 0.1,
+    halfSize: 60,
+    color: '#2b3038',
+    type: 'grid',
+    horizonBlend: 0.5,
+  };
 }
 
 /** Group 0, colliding with every group. */
